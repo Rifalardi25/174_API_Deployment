@@ -9,6 +9,12 @@ app.use(express.urlencoded({ extended: true }));
 let databaseReady = false;
 let databasePromise = null;
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    message: "API Komik aktif dan berjalan di Vercel."
+  });
+});
+
 app.use(async (req, res, next) => {
   try {
     if (!databaseReady) {
